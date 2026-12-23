@@ -1,1 +1,77 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#079ed0"><title>Stock Figuritas | El León</title><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head><body><header><b class="logo">EL LEÓN</b><div><small>ESTUDIANTES DE RÍO CUARTO</small><h1>STOCK FIGURITAS</h1></div><small class="right">PANEL INTERNO · CLAUSURA 2026</small></header><main><section class="hero"><div><small>A. A. ESTUDIANTES · RÍO CUARTO</small><h2>EL FÚTBOL<br><i>SE COLECCIONA.</i></h2><p>Control de ventas, stock y ganancias.</p><b>LO QUE NOS UNE · EL LEÓN</b></div><div class="art"><img class="hero-album" src="album-panini-recortado.png" alt="Álbum Panini Fútbol Argentino"><img class="hero-packs" src="sobres-figuritas-recortados.png" alt="Sobres de figuritas Panini"></div></section><section class="stats"><article><small>RECAUDACIÓN TOTAL</small><b id="revenue">$0</b><span id="salesCount">0 ventas</span></article><article><small>GANANCIA TOTAL</small><b id="profit" class="green">$0</b><span>100% de lo recaudado</span></article><article><small>STOCK DISPONIBLE</small><b id="stockTotal">220</b><span id="stockDetail">20 álbumes · 200 paquetes</span></article><article><small>UNIDADES VENDIDAS</small><b id="unitsSold">0</b><span>Álbumes + paquetes</span></article></section><nav><button class="active" data-tab="resumen">RESUMEN</button><button data-tab="venta">NUEVA VENTA</button><button data-tab="stock">STOCK</button><button data-tab="historial">MOVIMIENTOS</button></nav><section id="resumen" class="view active"><h2>Estado del negocio</h2><div class="grid"><article class="card"><h3>Ganancia por producto</h3><p>Álbumes <b id="albumRevenue">$0</b></p><p>Paquetes <b id="packRevenue">$0</b></p><hr><p>Ganancia acumulada <b id="profitSummary" class="green">$0</b></p></article><article class="card"><h3>Inventario actual</h3><p>Álbumes <b id="albumStock">20</b></p><p>Paquetes <b id="packStock">200</b></p><small>Stock inicial: 20 álbumes y 200 paquetes.</small></article></div></section><section id="venta" class="view"><h2>Registrar venta</h2><form id="saleForm" class="card form"><label>Fecha<input id="date" type="date" required></label><label>Cliente / referencia<input id="customer" placeholder="Opcional"></label><label>Álbumes · $15.000<input id="albums" type="number" min="0" value="0"></label><label>Paquetes · $2.000<input id="packs" type="number" min="0" value="0"></label><label>Forma de pago<select id="payment"><option>Efectivo</option><option>Transferencia</option><option>Mixto</option></select></label><label>Importe cobrado ($)<input id="amount" type="number" min="0" required></label><label class="full">Comprobante / observaciones<textarea id="notes" rows="2"></textarea></label><div class="preview full">Total sugerido <b id="suggested">$0</b> · Ganancia <b id="saleProfit">$0</b></div><button class="primary full">REGISTRAR VENTA</button></form><p class="note">Todo lo recaudado se considera ganancia. Cada venta descuenta automáticamente el stock.</p></section><section id="stock" class="view"><h2>Control de stock</h2><div class="grid"><article class="card product"><div>📘</div><h3>Álbum Panini</h3><b id="albumStockCard">20</b><p>$15.000 por unidad</p></article><article class="card product"><div>🎟️</div><h3>Paquete de figuritas</h3><b id="packStockCard">200</b><p>$2.000 por unidad</p></article></div><article class="card adjust"><h3>Ajustar inventario</h3><form id="adjustForm"><label>Producto<select id="adjustProduct"><option value="albums">Álbumes</option><option value="packs">Paquetes</option></select></label><label>Movimiento<select id="adjustMode"><option value="add">Agregar unidades</option><option value="set">Establecer cantidad</option></select></label><label>Cantidad<input id="adjustQty" type="number" min="0" required></label><label>Motivo<input id="adjustReason" required></label><button class="primary">ACTUALIZAR</button></form></article></section><section id="historial" class="view"><div class="head"><h2>Movimientos</h2><button id="export" class="secondary">EXPORTAR CSV</button></div><div class="tablewrap"><table><thead><tr><th>FECHA</th><th>DETALLE</th><th>PAGO</th><th>INGRESO</th><th>GANANCIA</th></tr></thead><tbody id="history"><tr><td colspan="5">Todavía no hay ventas.</td></tr></tbody></table></div></section><footer>EL LEÓN · ESTUDIANTES DE RÍO CUARTO <span>Panel administrativo interno</span></footer></main><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#079ed0"><meta name="description" content="Panel de ventas y stock de figuritas de Estudiantes de Río Cuarto">
+<title>El León | Stock de Figuritas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<header class="topbar">
+ <a class="brand" href="#" aria-label="Estudiantes de Río Cuarto"><img src="escudo-estudiantes.webp" alt="Escudo oficial de Estudiantes"><span><small>ASOCIACIÓN ATLÉTICA</small><strong>ESTUDIANTES</strong><em>RÍO CUARTO · CÓRDOBA</em></span></a>
+ <div class="topbar-right"><span class="live-dot"></span><span>PANEL DE GESTIÓN</span><img src="monograma-estudiantes.webp" alt="" class="mono"></div>
+</header>
+<main>
+<section class="hero">
+ <div class="hero-bg"></div><div class="hero-content">
+  <span class="eyebrow"><i></i> EL LEÓN · TEMPORADA 2026</span>
+  <h1>UNA PASIÓN<br><span>QUE SE COLECCIONA.</span></h1>
+  <p>Administrá tus ventas, controlá el inventario y seguí cada movimiento desde un solo lugar.</p>
+  <div class="hero-tags"><span>STOCK EN TIEMPO REAL</span><span>VENTAS</span><span>RECAUDACIÓN</span></div>
+ </div>
+ <div class="hero-crest"><img src="escudo-estudiantes.webp" alt="Escudo de Estudiantes"></div>
+ <div class="hero-bottom"><span>EL IMPERIO DEL SUR</span><span>CELESTE Y CORAZÓN</span></div>
+</section>
+<section class="stats" aria-label="Indicadores principales">
+ <article class="stat-card"><div class="stat-top"><span>RECAUDACIÓN TOTAL</span><span class="stat-icon">$</span></div><b id="revenue">$0</b><small id="salesCount">0 ventas registradas</small><div class="stat-line"><i></i></div></article>
+ <article class="stat-card"><div class="stat-top"><span>GANANCIA TOTAL</span><span class="stat-icon">↗</span></div><b id="profit">$0</b><small>100% de lo recaudado</small><div class="stat-line"><i></i></div></article>
+ <article class="stat-card"><div class="stat-top"><span>STOCK DISPONIBLE</span><span class="stat-icon">▦</span></div><b id="stockTotal">220</b><small id="stockDetail">20 álbumes · 200 paquetes</small><div class="stat-line"><i></i></div></article>
+ <article class="stat-card"><div class="stat-top"><span>UNIDADES VENDIDAS</span><span class="stat-icon">✓</span></div><b id="unitsSold">0</b><small>Álbumes + paquetes</small><div class="stat-line"><i></i></div></article>
+</section>
+<nav class="tabs" aria-label="Secciones">
+ <button class="active" data-tab="resumen"><span>01</span> RESUMEN</button><button data-tab="venta"><span>02</span> NUEVA VENTA</button><button data-tab="stock"><span>03</span> STOCK</button><button data-tab="historial"><span>04</span> MOVIMIENTOS</button>
+</nav>
+<section id="resumen" class="view active">
+ <div class="section-heading"><div><span class="eyebrow dark">PANEL GENERAL</span><h2>El estado de tu colección.</h2></div><span class="section-mark">01 / OVERVIEW</span></div>
+ <div class="overview-grid">
+  <article class="feature-card revenue-card"><div class="feature-copy"><span class="eyebrow">RESULTADOS</span><h3>Lo que mueve<br><strong>la pasión.</strong></h3><p>Seguimiento de ingresos y ventas registradas.</p></div><div class="mini-results"><div><small>ÁLBUMES</small><b id="albumRevenue">$0</b></div><div><small>PAQUETES</small><b id="packRevenue">$0</b></div><div class="total"><small>GANANCIA ACUMULADA</small><b id="profitSummary">$0</b></div></div></article>
+  <article class="stadium-card"><img src="estadio-hinchada.webp" alt="Estadio de Estudiantes colmado de hinchas"><div class="stadium-overlay"><span>EL IMPERIO</span><h3>Una misma<br>pasión.</h3></div></article>
+ </div>
+ <div class="section-subhead"><div><span class="eyebrow dark">INVENTARIO</span><h3>Tu stock actual</h3></div><span class="section-mark">DISPONIBILIDAD</span></div>
+ <div class="stock-preview">
+  <article class="inventory-card"><img src="album-panini-recortado.png" alt="Álbum Panini"><div><small>PRODUCTO 01</small><h4>Álbum Panini</h4><b id="albumStock">20</b><span>unidades disponibles</span></div></article>
+  <article class="inventory-card"><img src="sobres-figuritas-recortados.png" alt="Paquetes de figuritas"><div><small>PRODUCTO 02</small><h4>Paquetes de figuritas</h4><b id="packStock">200</b><span>unidades disponibles</span></div></article>
+ </div>
+</section>
+<section id="venta" class="view">
+ <div class="section-heading"><div><span class="eyebrow dark">OPERACIÓN COMERCIAL</span><h2>Registrar una venta.</h2><p class="section-desc">Completá los datos para actualizar automáticamente tu caja y tu inventario.</p></div><span class="section-mark">02 / SALES</span></div>
+ <form id="saleForm" class="form-panel">
+  <div class="form-title"><span>01</span><div><b>Datos de la operación</b><small>Información general de la venta</small></div></div>
+  <div class="form-grid"><label>Fecha<input id="date" type="date" required></label><label>Cliente / referencia<input id="customer" placeholder="Nombre del cliente (opcional)"></label>
+  <label class="product-field"><span>ÁLBUM PANINI <small>$15.000 / unidad</small></span><input id="albums" type="number" min="0" value="0"></label>
+  <label class="product-field"><span>PAQUETES <small>$2.000 / unidad</small></span><input id="packs" type="number" min="0" value="0"></label>
+  <label>Forma de pago<select id="payment"><option>Efectivo</option><option>Transferencia</option><option>Mixto</option></select></label>
+  <label>Importe cobrado ($)<input id="amount" type="number" min="0" required placeholder="0"></label>
+  <label class="full">Observaciones / comprobante<textarea id="notes" rows="2" placeholder="Detalle adicional (opcional)"></textarea></label></div>
+  <div class="sale-summary"><div><small>TOTAL SUGERIDO</small><b id="suggested">$0</b></div><div><small>GANANCIA DE ESTA VENTA</small><b id="saleProfit">$0</b></div></div>
+  <button class="primary full" type="submit">CONFIRMAR Y REGISTRAR VENTA <span>→</span></button>
+ </form><p class="note">Todo lo recaudado se considera ganancia. Al confirmar, el stock se descuenta automáticamente.</p>
+</section>
+<section id="stock" class="view">
+ <div class="section-heading"><div><span class="eyebrow dark">INVENTARIO</span><h2>Cada figurita cuenta.</h2><p class="section-desc">Consultá las existencias y registrá ingresos o correcciones de stock.</p></div><span class="section-mark">03 / STOCK</span></div>
+ <div class="product-grid">
+  <article class="product-card"><div class="product-image"><img src="album-panini-recortado.png" alt="Álbum Panini"></div><div class="product-info"><small>PRODUCTO 01 · COLECCIÓN</small><h3>Álbum Panini</h3><div class="product-price">$15.000 <span>/ unidad</span></div><div class="stock-number"><b id="albumStockCard">20</b><span>DISPONIBLES</span></div></div></article>
+  <article class="product-card"><div class="product-image"><img src="sobres-figuritas-recortados.png" alt="Sobres de figuritas"></div><div class="product-info"><small>PRODUCTO 02 · COLECCIÓN</small><h3>Paquetes de figuritas</h3><div class="product-price">$2.000 <span>/ unidad</span></div><div class="stock-number"><b id="packStockCard">200</b><span>DISPONIBLES</span></div></div></article>
+ </div>
+ <form id="adjustForm" class="form-panel adjust-panel"><div class="form-title"><span>02</span><div><b>Ajustar inventario</b><small>Ingresar mercadería o corregir cantidades</small></div></div><div class="adjust-grid"><label>Producto<select id="adjustProduct"><option value="albums">Álbumes</option><option value="packs">Paquetes</option></select></label><label>Tipo de movimiento<select id="adjustMode"><option value="add">Agregar unidades</option><option value="set">Establecer cantidad</option></select></label><label>Cantidad<input id="adjustQty" type="number" min="0" required></label><label>Motivo<input id="adjustReason" required placeholder="Ej. Reposición de mercadería"></label><button class="primary" type="submit">ACTUALIZAR STOCK <span>→</span></button></div></form>
+</section>
+<section id="historial" class="view">
+ <div class="section-heading"><div><span class="eyebrow dark">REGISTRO DE ACTIVIDAD</span><h2>Todo queda registrado.</h2><p class="section-desc">Historial de ventas y ajustes de inventario.</p></div><span class="section-mark">04 / HISTORY</span></div>
+ <div class="history-panel"><div class="history-head"><div><b>Movimientos recientes</b><small>Ventas y ajustes de stock</small></div><button id="export" class="secondary">DESCARGAR CSV ↓</button></div><div class="tablewrap"><table><thead><tr><th>FECHA</th><th>DETALLE</th><th>PAGO</th><th>INGRESO</th><th>GANANCIA</th></tr></thead><tbody id="history"><tr><td colspan="5">Todavía no hay movimientos.</td></tr></tbody></table></div></div>
+</section>
+<footer><div class="footer-brand"><img src="monograma-estudiantes.webp" alt=""><b>ESTUDIANTES</b><span>RÍO CUARTO</span></div><span>EL LEÓN · PANEL ADMINISTRATIVO INTERNO · 2026</span></footer>
+</main><script src="app.js"></script>
+</body></html>
