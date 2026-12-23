@@ -75,6 +75,24 @@
  <div class="section-heading"><div><span class="eyebrow dark">REGISTRO DE ACTIVIDAD</span><h2>Todo queda registrado.</h2><p class="section-desc">Historial de ventas y ajustes de inventario.</p></div><span class="section-mark">04 / HISTORY</span></div>
  <div class="history-panel"><div class="history-head"><div><b>Movimientos recientes</b><small>Ventas y ajustes de stock</small></div><button id="export" class="secondary">DESCARGAR CSV ↓</button></div><div class="tablewrap"><table><thead><tr><th>FECHA</th><th>DETALLE</th><th>PAGO</th><th>INGRESO</th><th>GANANCIA</th></tr></thead><tbody id="history"><tr><td colspan="5">Todavía no hay movimientos.</td></tr></tbody></table></div></div>
 </section>
+<section id="abastecimiento" class="view reserve-section">
+ <div class="section-heading"><div><span class="eyebrow dark">ÁREA PRIVADA</span><h2>Abastecimiento y reserva.</h2><p class="section-desc">Inventario interno para reponer el stock disponible de la tienda.</p></div><span class="section-mark">05 / RESERVE</span></div>
+ <div id="reserveLogin" class="form-panel reserve-login"><div class="form-title"><span>05</span><div><b>Acceso restringido</b><small>Ingresá la contraseña para administrar la reserva.</small></div></div><form id="reserveLoginForm" class="login-row"><label>Contraseña<input id="reservePassword" type="password" autocomplete="current-password" placeholder="Contraseña de acceso" required></label><button class="primary" type="submit">INGRESAR →</button></form></div>
+ <div id="reservePanel" hidden>
+  <div class="reserve-cards">
+   <article class="reserve-card"><small>ÁLBUMES EN RESERVA</small><b id="reserveAlbumCount">20</b><span>unidades</span></article>
+   <article class="reserve-card"><small>CAJAS DE PAQUETES</small><b id="reserveBoxCount">1</b><span>caja(s) sin fraccionar</span></article>
+   <article class="reserve-card"><small>FIGURITAS SUELTAS</small><b id="reserveLooseCount">200</b><span>figuritas individuales</span></article>
+   <article class="reserve-card"><small>PAQUETES ARMADOS</small><b id="reservePackCount">0</b><span>paquetes listos para transferir</span></article>
+  </div>
+  <div class="reserve-actions">
+   <form id="transferForm" class="form-panel"><div class="form-title"><span>01</span><div><b>Abastecer la tienda</b><small>Pasá unidades de la reserva al inventario público.</small></div></div><div class="adjust-grid"><label>Producto<select id="transferProduct"><option value="albums">Álbumes</option><option value="packs">Paquetes armados</option></select></label><label>Cantidad<input id="transferQty" type="number" min="1" value="1" required></label><label>Detalle<input id="transferReason" placeholder="Ej. Reposición para mostrador"></label><button class="primary" type="submit">TRANSFERIR A TIENDA →</button></div></form>
+   <form id="reserveAdjustForm" class="form-panel"><div class="form-title"><span>02</span><div><b>Actualizar reserva</b><small>Registrar ingresos o correcciones del inventario interno.</small></div></div><div class="adjust-grid"><label>Inventario<select id="reserveType"><option value="albums">Álbumes</option><option value="boxes">Cajas de paquetes</option><option value="loose">Figuritas sueltas</option><option value="packs">Paquetes armados</option></select></label><label>Movimiento<select id="reserveMode"><option value="add">Agregar cantidad</option><option value="set">Establecer cantidad</option></select></label><label>Cantidad<input id="reserveQty" type="number" min="0" required></label><label>Motivo<input id="reserveReason" placeholder="Ej. Ingreso de mercadería" required></label><button class="primary" type="submit">GUARDAR RESERVA →</button></div></form>
+  </div>
+  <div class="history-panel reserve-history"><div class="history-head"><div><b>Registro de abastecimiento</b><small>Ingresos, ajustes y transferencias a tienda</small></div></div><div class="tablewrap"><table><thead><tr><th>FECHA</th><th>MOVIMIENTO</th><th>DETALLE</th></tr></thead><tbody id="reserveHistory"><tr><td colspan="3">Sin movimientos.</td></tr></tbody></table></div></div>
+  <button id="reserveLogout" class="secondary logout-button" type="button">CERRAR SESIÓN PRIVADA</button>
+ </div>
+</section>
 <footer><div class="footer-brand"><img src="monograma-estudiantes.webp" alt=""><b>ESTUDIANTES</b><span>RÍO CUARTO</span></div><span>EL LEÓN · PANEL ADMINISTRATIVO INTERNO · 2026</span></footer>
 </main><script src="app.js"></script>
 </body></html>
